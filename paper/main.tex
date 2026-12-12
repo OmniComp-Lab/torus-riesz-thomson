@@ -1,0 +1,295 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage{amsmath,amssymb,amsfonts,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\usepackage{cite}
+\usepackage{caption}
+
+\setcounter{topnumber}{2}
+\setcounter{dbltopnumber}{2}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.82}
+\renewcommand{\dblfloatpagefraction}{0.82}
+
+\setlength{\leftmargini}{1.35em}
+\emergencystretch=0.5em
+\clubpenalty=10000
+\widowpenalty=10000
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.2ex \@plus -1ex \@minus -.2ex}%
+  {1.8ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2.2ex \@plus -0.6ex \@minus -.2ex}%
+  {1.0ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\raggedright}}
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{%
+  \oldthebibliography{#1}%
+  \small
+  \setlength{\itemsep}{2.5pt \@plus 0.5pt}%
+  \setlength{\parsep}{0pt}}
+\makeatother
+
+\geometry{
+  letterpaper,
+  top=0.78in,
+  bottom=0.82in,
+  left=0.68in,
+  right=0.68in,
+  columnsep=0.26in
+}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!70!black,
+  citecolor=blue!70!black,
+  urlcolor=blue!70!black
+}
+
+\captionsetup{font=small,labelfont=bf}
+
+\title{Minimal Riesz Energy Configurations and Topological Defects on Embedded Tori}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \newpage
+  \null
+  \vskip 0.05em%
+  \begin{center}%
+    {\large\bfseries \@title \par}%
+    \vskip 0.38em%
+    {\normalsize \@author \par}%
+    \vskip 0.22em%
+    {\small \@date}%
+  \end{center}%
+  \par
+  \vskip 0.2em}
+\makeatother
+\author{G.~Cao\\[1.5pt]
+  {\footnotesize ORCID: \href{https://orcid.org/0009-0004-9259-835X}{0009-0004-9259-835X}}}
+\date{December 12, 2026}
+
+\begin{document}
+
+\twocolumn[
+\begin{@twocolumnfalse}
+\maketitle
+\begin{abstract}
+\noindent We study minimal-energy configurations and topological defect patterns of $N$ particles confined to a smooth torus of revolution $\mathbb{T}^2(\alpha) \subset \mathbb{R}^3$ with aspect ratio $\alpha = R/r > 1$, interacting through the Euclidean Riesz pair potential $V_s(r) = r^{-s}$ ($s > 0$) and logarithmic potential $V_0(r) = -\ln r$ ($s = 0$). Unlike the sphere ($\chi = +2$), where topology enforces a net disclination charge of $+12$ and rotational symmetry renders the one-body equilibrium density constant for every $s$, the embedded torus ($\chi = 0$) combines positive outer Gaussian curvature ($K > 0$), zero curvature along its polar circles ($K = 0$), and negative inner curvature ($K < 0$) with chord interactions across the central hole. Using parallel double-precision L-BFGS basin-hopping seeded with Hermite normal form Bravais lattices, cut-and-splice crossovers, and bidirectional parameter continuation, we obtain 2,388 putative global minima (2,196 distinct $(N,\alpha,s)$ state points) across $20 \le N \le 340$, $1.10 \le \alpha \le 4.30$, and $0 \le s \le 12$. Every configuration is verified as a strict local minimum modulo axial rotation by $2N \times 2N$ orthonormal Riemannian Hessian diagonalization, with median residual gradient $3.03 \times 10^{-14}$, maximum energy-normalized gradient $1.05 \times 10^{-12}$, and lowest nontrivial eigenvalue $\lambda_2^+ \ge 5.92 \times 10^{-15} > 0$; exact conformal periodic Delaunay triangulations confirm $\sum_{i=1}^N (6 - z_i) = 0$ throughout, and discrete profiles are compared against 50-digit reference evaluations and axisymmetric continuum integral equations. Two critical exponents organize the $(\alpha, s)$ diagram into three regimes. For $0 \le s < 1$, where $\nabla^2_{\mathbb{R}^3} V_s < 0$, across-hole repulsion evacuates a macroscopic inner band for all $\alpha > 1$ at $s = 0$ and below a finite aspect ratio $\alpha_{\mathrm{sh}}(s)$ for $0 < s < 1$; particles condense into outer coaxial ribbons that exhibit bounded, reentrant zero-defect windows governed by an even-ring parity rule, together with exponentially soft inter-ring phason modes when adjacent rings carry incommensurate populations. Above the Newtonian conductor threshold $s_{c,1} = 1$, continuum shadowing is absent for every $\alpha > 1$, while outer-equator polarization decays continuously across $1 \le s < 2$. For $s \ge s_{c,2} = 2$, the poloidal order parameter approaches the area-uniform value $\langle \cos\theta \rangle_\infty = (2\alpha)^{-1}$, and curvature stress stabilizes $8\text{--}12$ polarized $5\text{--}7$ disclination dipoles on fat and moderate tori alongside tubular commensurability transitions at large $\alpha$.
+\vspace{0.6em}
+\end{abstract}
+\end{@twocolumnfalse}
+]
+
+\section{Introduction}\label{sec:intro}
+
+Mutually repelling particles confined to curved two-dimensional surfaces arise across colloidal self-assembly, condensed matter physics, discrete geometry, and potential theory~\cite{Thomson1904,Bowick2009AdvPhys,Grason2016JCP}. On the two-sphere $\mathbb{S}^2$, the classical Thomson problem ($s = 1$)~\cite{Thomson1904,Wales1997JPCA,Mehta2016PRL,AmoreWales2026JCP,Shao2026Thomson,Wang2026Thomson} and its power-law Riesz extensions~\cite{Bowick2002PRL,Bowick2006PRB} show how Euler's theorem ($\chi(\mathbb{S}^2) = 2$) enforces a net disclination charge $\sum_{i=1}^N (6 - z_i) = 12$. As $N$ grows, isolated fivefold disclinations give way to grain-boundary $5\text{--}7$ dislocation scars and occasional higher-order defect complexes~\cite{Paquay2016SoftMatter}.
+
+The sphere is nevertheless nongeneric in two ways. Its Gaussian curvature $K$ is positive and spatially constant, so defects experience no intrinsic curvature gradients. Moreover, as discussed recently by Bo\v{z}i\v{c}~\cite{Bozic2026Asphericity}, full $SO(3)$ symmetry forces the conductor measure ($s = 1$), intermediate Riesz measures ($s < 2$), and short-range packing measures ($s > 2$) to share the same uniform one-body surface density on $\mathbb{S}^2$, obscuring the underlying range-dependent physics.
+
+Deforming the surface away from spherical symmetry or changing its genus removes this degeneracy~\cite{Giomi2008PRE,Kusumaatmaja2013PRL,Bendito2013PRE,Irvine2010Nature,Law2020Kusumaatmaja,Bozic2026Asphericity}. Among compact, smooth, boundaryless surfaces in $\mathbb{R}^3$, the torus of revolution $\mathbb{T}^2(\alpha)$ with major radius $R$, minor radius $r$, and aspect ratio $\alpha = R/r > 1$ couples nonlocal three-dimensional chord interactions directly to variable-sign Gaussian curvature. Because $\chi(\mathbb{T}^2) = 0$, the Gauss--Bonnet theorem permits a defect-free hexagonal lattice ($z_i = 6$ for all $i$)~\cite{Giomi2008PRE,Alrakik2023Clifford}. Unlike flat Clifford tori embedded in $\mathbb{C}^2$~\cite{Alrakik2023Clifford}, however, the torus in $\mathbb{R}^3$ carries positive curvature on its outer flank ($K > 0$), parabolic circles at its top and bottom crests ($K = 0$), and negative saddle curvature along its inner throat ($K < 0$). In continuum elasticity theory, reducing $\alpha$ below a size-dependent threshold unbinds positive fivefold ($z = 5$) disclinations on the outer equator and negative sevenfold ($z = 7$) or higher-order ($z \ge 8$) disclinations along the inner throat~\cite{Giomi2008PRE,Paquay2016SoftMatter}.
+
+At the same time, pairwise distances $\|\mathbf{r}_i - \mathbf{r}_j\|$ are measured through ambient $\mathbb{R}^3$, so particles near the inner equator repel directly across the central hole. In the continuum limit $N \to \infty$, Hardin, Saff, Stahl, and Brauchart~\cite{HardinSaff2005AdvMath,HardinSaffStahl2007,BrauchartHardinSaff2007} established two contrasting asymptotic behaviors. For $s \ge 2$, minimal-energy points distribute uniformly with respect to Riemannian surface area by the Poppy-Seed Bagel theorem~\cite{HardinSaff2005AdvMath}. For logarithmic ($s = 0$) and sub-Newtonian ($0 < s < 1$) potentials on surfaces of revolution, by contrast, the equilibrium measure can vanish identically on recessed inner regions~\cite{HardinSaffStahl2007,BrauchartHardinSaff2007}.
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig1_regimes_and_density.pdf}
+  \caption{Three ordering regimes on an embedded torus $\mathbb{T}^2(\alpha)$. \textbf{(a)--(c)} Putative global minima at $N = 120$ and $\alpha = 1.45$ colored by exact conformal periodic Delaunay coordination number $z_i$, satisfying $\sum_{i=1}^N (6 - z_i) = 0$. In \textbf{(a)}, the sub-harmonic state ($s = 0.25 < 1$) exhibits a macroscopic inner charge-free shadow ($\psi_{\mathrm{gap}} = 2.06\text{ rad}$) on the $K < 0$ throat, where $(N_5, N_6, N_7) = (24, 80, 10)$ is neutralized by four $z = 8$ and two $z = 9$ shadow-seam vertices (orange, $24 - 10 - 8 - 6 = 0$). In \textbf{(b)}, the Coulomb state ($s = 1.0$) shows strong outer-equator density enhancement with $(18, 88, 10)$ balanced by four $z = 8$ inner-throat vertices. In \textbf{(c)}, the short-range state ($s = 6.0 > 2$) displays area-uniform density ($\psi_{\mathrm{gap}} = 0.13\text{ rad}$) and curvature-polarized disclinations where $(10, 102, 6)$ is balanced by two octavalent $z = 8$ ($q = -2$) inner-throat vertices ($10 - 6 - 4 = 0$). \textbf{(d)} Folded poloidal density $p(|\theta|)$ ($\mathrm{rad}^{-1}$, normalized by $\int_0^\pi p(|\theta|)\,d|\theta| = 1$) at $\alpha = 1.4$, comparing $N = 340$ discrete minima (markers) with continuum solutions (curves). At $s = 0$, the equilibrium density drops to zero via a finite jump at its shadow edge~\cite{HardinSaffStahl2007}, whereas for $0 < s < 1$ it vanishes continuously. \textbf{(e)} Poloidal polarization $\langle \cos\theta \rangle$ versus $s$, comparing continuum curves (solid) with $N = 120$ discrete minima (circles) and horizontal $(2\alpha)^{-1}$ plateaus (dotted).}
+  \label{fig:regimes}
+\end{figure*}
+
+These continuum and elastic results leave open how finite-$N$ clusters interpolate across $(\alpha, s, N)$ between sub-harmonic inner evacuation, harmonic conductor screening at $s = 1$, and intrinsic area-uniform packing above $s = 2$, and how evacuating the negative-curvature throat alters defect unbinding and magic numbers. In this paper, we map 2,388 putative global-minimum records across $20 \le N \le 340$, $1.10 \le \alpha \le 4.30$, and $0 \le s \le 12$, combining parallel basin-hopping optimization with Riemannian Hessian stability checks, conformal periodic Delaunay triangulations, and continuum integral equations.
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig2_master_phase_diagrams.pdf}
+  \caption{Phase diagrams in the $(\alpha, s)$ plane on embedded tori. In \textbf{(a)--(c)}, vertical rows correspond to the 15 discrete exponents $s \in \{0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 6, 8, 12\}$. \textbf{(a)} Discrete inner shadow half-angle $\psi_{\mathrm{gap}}(\alpha, s) = \pi - \max_i |\theta_i|$ at $N = 120$, overlaid with labeled continuum contours $\psi_{\mathrm{gap}}^\infty \in \{0.05, 0.5, 1.0\}\text{ rad}$ (cyan dashed and dotted curves). Continuum shadowing vanishes above $s_{c,1} = 1$ (white dotted line) and closes below $s = 0.75$ for $\alpha \ge 3.0$ via the Brauchart--Hardin--Saff mechanism~\cite{BrauchartHardinSaff2007}. \textbf{(b)} Nonlocal polarization excess $\langle \cos\theta \rangle_N - (2\alpha)^{-1}$ at $N = 120$, vanishing above $s_{c,2} = 2$ (white dashed line). \textbf{(c)} Total conformal Delaunay defect charge $\sum_i |6 - z_i|$ at $N = 120$, with dark-blue rectilinear cell outlines enclosing zero-defect states ($N_{\mathrm{def}} = 0$). \textbf{(d)} Linear-$s$ map of zero-defect $(\alpha, s)$ state points (open symbols, vertically offset by $\pm 0.035$ for visibility) alongside first-onset thresholds $\alpha_c(N, s)$ (solid symbols) for $N = 60, 120, 180$, showing bounded and reentrant $\alpha$-windows at $s = 0$.}
+  \label{fig:phase2d}
+\end{figure*}
+
+The remainder of the paper is organized as follows. Section~\ref{sec:methods} introduces the toroidal parameterization and conformal chart, describes the basin-hopping search and lattice-seeding protocol, and details our Hessian, Delaunay, and continuum verification methods along with their numerical scope and limitations. Section~\ref{sec:results} examines the density crossovers at $s_{c,1} = 1$ and $s_{c,2} = 2$, compares short-range curvature dipoles with sub-harmonic zero-defect windows, and analyzes magic-number parity rules, inter-ring phason modes, and finite-size scaling up to $N = 340$. Section~\ref{sec:conclusion} summarizes our conclusions and outlines open problems.
+
+\section{Formulation and Numerical Methods}\label{sec:methods}
+
+\subsection{Toroidal Geometry and Riesz Energy}
+
+Fixing the minor tube radius $r = 1$ and major radius $R = \alpha > 1$, the embedded torus $\mathbb{T}^2(\alpha) \subset \mathbb{R}^3$ is parameterized by periodic angles $(\theta, \varphi) \in (-\pi, \pi]^2$:
+\begin{equation}
+  \mathbf{r}(\theta, \varphi) = \bigl((\alpha + \cos\theta)\cos\varphi,\; (\alpha + \cos\theta)\sin\varphi,\; \sin\theta\bigr),
+  \label{eq:torus_embed}
+\end{equation}
+where $\theta = 0$ is the outer equator ($\rho(0) = \alpha + 1$) and $\theta = \pm\pi$ is the inner equator ($\rho(\pi) = \alpha - 1 > 0$). The induced Riemannian metric and Gaussian curvature are
+\begin{equation}
+  ds^2 = d\theta^2 + \rho(\theta)^2\, d\varphi^2, \qquad K(\theta) = \frac{\cos\theta}{\alpha + \cos\theta},
+\end{equation}
+with $\rho(\theta) = \alpha + \cos\theta$ and total surface area $A(\alpha) = 4\pi^2 \alpha$. The surface $\mathbb{T}^2(\alpha)$ admits an explicit global isothermal (conformal) coordinate chart $(\tilde{u}(\theta), \varphi)$ satisfying $ds^2 = \rho(\theta)^2(d\tilde{u}^2 + d\varphi^2)$, given by
+\begin{equation}
+  \tilde{u}(\theta) = \frac{2}{\sqrt{\alpha^2 - 1}} \arctan\!\left(\sqrt{\frac{\alpha - 1}{\alpha + 1}}\tan\frac{\theta}{2}\right),
+  \label{eq:conformal_u}
+\end{equation}
+with fundamental periods $L_u = 2\pi/\sqrt{\alpha^2 - 1}$ and $L_v = 2\pi$.
+
+For $N$ particles at $\{\mathbf{r}_i = \mathbf{r}(\theta_i, \varphi_i)\}_{i=1}^N$, we minimize the Riesz $s$-energy functional
+\begin{equation}
+  E_s(\{\theta_i,\varphi_i\}; \alpha) =
+  \begin{cases}
+    \displaystyle \sum_{1 \le i < j \le N} \frac{1}{\|\mathbf{r}_i - \mathbf{r}_j\|^s}, & s > 0, \\[12pt]
+    \displaystyle -\sum_{1 \le i < j \le N} \ln \|\mathbf{r}_i - \mathbf{r}_j\|, & s = 0,
+  \end{cases}
+  \label{eq:riesz_energy}
+\end{equation}
+where $\|\mathbf{r}_i - \mathbf{r}_j\|$ is the Euclidean chord distance in $\mathbb{R}^3$. Because rescaling the minor radius $r$ multiplies $E_s$ by $r^{-s}$ ($s > 0$) or shifts $E_0$ by $-\frac{1}{2}N(N-1)\ln r$ ($s = 0$), optimal angular configurations $(\theta_i^*, \varphi_i^*)$ depend only on $(N, \alpha, s)$.
+
+\begin{table*}[!t]
+  \centering
+  \caption{Representative putative global minima from the finite-size scaling survey (Experiment~3), listing float64 / 24-digit certified prefix of the arbitrary-precision (\texttt{mpmath}, evaluated at 50 working digits / 30 stored digits) energy $E_s$, maximum Riemannian tangent gradient norm $\max_i \|\nabla_g E_i\|_2$, axial rotational zero mode $|\lambda_1|$, lowest nontrivial Riemannian Hessian eigenvalue $\lambda_2^+$, discrete versus continuum shadow half-angle $\psi_{\mathrm{gap}}$ (rad), poloidal order parameter $\langle \cos\theta \rangle_N$ versus $\langle \cos\theta \rangle_\infty$, and exact conformal Delaunay defect census $(N_5, N_6, N_7)$.}
+  \label{tab:benchmarks}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{cccccccccc}
+    \toprule
+    $\alpha$ & $s$ & $N$ & $E_s$ (float64 / 24-digit certified prefix) & $\max_i\|\nabla_g E_i\|$ & $|\lambda_1|$ & $\lambda_2^+$ & $\psi_{\mathrm{gap}}$ ($\psi_{\mathrm{gap}}^\infty$) & $\langle\cos\theta\rangle_N$ ($\langle\cos\theta\rangle_\infty$) & $(N_5, N_6, N_7)$ \\
+    \midrule
+    1.4 & 0.0 &  60 & $-1755.23332478611448005296\dots$ & $1.38\times 10^{-14}$ & $2.87\times 10^{-16}$ & $1.45\times 10^{-1}$ & 2.354 (1.972) & 0.8391 (0.8222) & $(0, 60, 0)$ \\
+    1.4 & 0.0 & 160 & $-12303.8709327548738638266\dots$ & $6.13\times 10^{-14}$ & $1.49\times 10^{-15}$ & $8.99\times 10^{-2}$ & 2.195 (1.972) & 0.8287 (0.8222) & $(40, 96, 8)^*$ \\
+    1.4 & 0.0 & 340 & $-55218.52475895977$               & $1.36\times 10^{-13}$ & $4.40\times 10^{-14}$ & $1.00\times 10^{-4}$ & 2.146 (1.972) & 0.8255 (0.8222) & $(18, 304, 18)$ \\
+    1.4 & 0.5 & 120 & $4575.56849412058676702983\dots$   & $3.38\times 10^{-14}$ & $3.44\times 10^{-17}$ & $4.59\times 10^{-2}$ & 1.817 (1.350) & 0.7219 (0.7005) & $(30, 74, 2)^*$ \\
+    1.4 & 0.5 & 340 & $37389.38467828610$                & $1.12\times 10^{-13}$ & $1.15\times 10^{-15}$ & $4.55\times 10^{-2}$ & 1.654 (1.350) & 0.7101 (0.7005) & $(34, 278, 22)^*$ \\
+    1.4 & 1.0 & 120 & $3190.02424522149695867760\dots$   & $7.19\times 10^{-14}$ & $1.67\times 10^{-14}$ & $1.05\times 10^{-1}$ & 1.409 (0.000) & 0.6212 (0.5733) & $(20, 84, 12)^*$ \\
+    1.4 & 1.0 & 340 & $26828.81971034723$                & $2.24\times 10^{-13}$ & $2.87\times 10^{-14}$ & $1.53\times 10^{-1}$ & 1.119 (0.000) & 0.6009 (0.5733) & $(20, 306, 8)^*$ \\
+    1.4 & 2.0 & 120 & $1990.80764579687494206020\dots$   & $1.08\times 10^{-13}$ & $9.44\times 10^{-15}$ & $7.20\times 10^{-2}$ & 0.103 (0.000) & 0.4705 (0.3571) & $(14, 98, 6)^*$ \\
+    1.4 & 2.0 & 340 & $19509.09179700930$                & $1.13\times 10^{-12}$ & $8.91\times 10^{-14}$ & $8.40\times 10^{-1}$ & 0.049 (0.000) & 0.4437 (0.3571) & $(12, 316, 12)$ \\
+    1.4 & 6.0 & 120 & $2860.73932219206431965303\dots$   & $2.50\times 10^{-12}$ & $8.78\times 10^{-14}$ & $1.11\times 10^{+1}$ & 0.031 (0.000) & 0.3693 (0.3571) & $(12, 97, 10)^*$ \\
+    1.4 & 6.0 & 340 & $173146.2066198055$                & $1.40\times 10^{-10}$ & $6.72\times 10^{-12}$ & $3.00\times 10^{+2}$ & 0.000 (0.000) & 0.3590 (0.3571) & $(12, 316, 12)$ \\
+    2.2 & 0.0 & 120 & $-8868.07372758666259601624\dots$  & $7.30\times 10^{-14}$ & $4.00\times 10^{-15}$ & $4.29\times 10^{-1}$ & 2.369 (2.022) & 0.8441 (0.8312) & $(0, 120, 0)$ \\
+    2.2 & 6.0 & 120 & $754.33432817420354119397\dots$    & $4.26\times 10^{-13}$ & $1.85\times 10^{-13}$ & $3.14\times 10^{+0}$ & 0.184 (0.000) & 0.2346 (0.2273) & $(11, 98, 11)$ \\
+    2.2 & 6.0 & 340 & $44964.27856754985$                & $4.09\times 10^{-11}$ & $3.76\times 10^{-12}$ & $9.08\times 10^{+1}$ & 0.034 (0.000) & 0.2305 (0.2273) & $(11, 318, 11)$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+  \par\vspace{2pt}\raggedright\scriptsize $^*$Configurations containing higher-order vertices $z_i \notin \{5, 6, 7\}$ across inner-throat or shadow-seam gaps, such as one $z = 8$ octagon at $(1.4, 6.0, 120)$ and two $z = 10$ vertices at $(1.4, 2.0, 120)$, satisfy $\sum_{i=1}^N (6 - z_i) = 0$ identically under conformal periodic Delaunay triangulation.
+\end{table*}
+
+\subsection{Basin-Hopping Search and Survey Protocol}
+
+To locate low-energy configurations across $(N, \alpha, s)$, we use a parallel CUDA basin-hopping code executed on an NVIDIA L20 GPU. Each 128-thread block relaxes one $N$-particle configuration in IEEE-754 double precision using an L-BFGS optimizer ($m = 7$ history pairs) stored in registers with shared-memory coordinate broadcasts, evaluating even-integer exponents $s$ by direct rational multiplications ($1/r^2$), $s = 0$ via $\ln(r^2)$, and odd-integer or quarter-integer exponents via hardware reciprocal-square-root (\texttt{rsqrt}) and square-root chains. Because commensurate $N$-site Bravais lattices on $\mathbb{T}^2$ are indexed by Hermite normal form integer matrices $\bigl(\begin{smallmatrix} d & k \\ 0 & N/d \end{smallmatrix}\bigr)$ with $d \mid N$ and $0 \le k < d$, we initialize each state point with up to 100 aspect-matched lattice seeds, supplemented for $s < 2$ by poloidally compressed strip variants matched to the continuum support. Stochastic basin-hopping trajectories then combine localized geodesic patch perturbations, relocation of high-energy particles into Voronoi voids, and Deaven--Ho-type~\cite{Deaven1995PRL} toroidal sector and poloidal band cut-and-splice crossovers.
+
+To suppress metastable trapping across neighboring parameters, candidate minima on two-dimensional $(\alpha, s)$ grids are iteratively cross-relaxed from all eight Moore neighbors until no point improves, while upward Voronoi-void insertions and downward high-energy-site deletions~\cite{AmoreWales2026JCP} couple adjacent cluster sizes along contiguous-$N$ sweeps. In Experiment~1, we sample 1,087 state points on $(\alpha, s)$ grids over $\alpha \in [1.15, 3.85]$, comprising $28 \times 15$ grids ($\delta_\alpha = 0.10$) for $N \in \{60, 120\}$ and a $19 \times 13$ grid ($\delta_\alpha = 0.15$) for $N = 180$. Experiment~2A steps through every integer $20 \le N \le 125$ across six $(\alpha, s)$ slices (636 states), Experiment~2B tracks 585 fine continuation points across $\alpha \in [1.10, 4.30]$ at spacing $\delta_\alpha = 0.05$ for $N \in \{60, 96, 120\}$ and $s \in \{0.5, 1.0, 6.0\}$, and Experiment~3 evaluates 80 finite-size scaling states over $36 \le N \le 340$ at $\alpha \in \{1.4, 2.2\}$ and $s \in \{0, 0.5, 1, 2, 6\}$. In total, the archive contains 2,388 records: 2,196 distinct $(N,\alpha,s)$ triples and 192 cross-survey overlap records distributed across 190 shared points. Independent multi-seed runs at $N = 60, \alpha = 1.8$ agreed in energy to within $1.14 \times 10^{-13}$, and across all 190 independently optimized overlap points the relative energy difference prior to canonical coordinate synchronization did not exceed $4.49 \times 10^{-16}$ (1--2 float64 units in the last place).
+
+\subsection{Stability Verification, Delaunay Topology, and Continuum Solver}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{../figures/fig3_magic_numbers.pdf}
+  \caption{Magic numbers and commensurability locking across $20 \le N \le 125$ (Experiment~2A). \textbf{(a)} Normalized second energy difference $\tilde\Delta_2 E(N) = [E(N+1)+E(N-1)-2E(N)]/[|E(N)|/N^2]$ at $\alpha = 2.0$ for $s = 1.0$ and $s = 6.0$, with prominent short-range stability peaks labeled. \textbf{(b)} Total defect charge $\sum_i |6 - z_i|$ at $\alpha = 2.0$ for $s \in \{0, 0.5, 6\}$ (offset by $\pm 0.3$ for visibility), showing reentrant $s = 0$ zero-defect windows at $N = 2m$ ($20 \le N \le 38$) and $N = 4m$ ($80 \le N \le 112$). \textbf{(c)} Curvature-induced $5\text{--}7$ disclination plateaus ($\sum_i |6 - z_i| \in [20, 24]$) at $s = 6.0$ for $\alpha = 1.35$ and $\alpha = 2.0$.}
+  \label{fig:magic}
+\end{figure}
+
+Every configuration in the 2,388-record dataset is post-processed and verified on a 16-core host CPU. To verify local stability in the orthonormal tangent frame $\{\hat{\mathbf{e}}_{\theta,i} = \partial_{\theta_i}\mathbf{r}_i,$ $\hat{\mathbf{e}}_{\varphi,i} = \rho_i^{-1}\partial_{\varphi_i}\mathbf{r}_i\}$, we assemble the exact $2N \times 2N$ Riemannian Hessian at a critical point, $H^{\mathrm{Riem}} = G^{-1/2}(\nabla^2_q E_s)G^{-1/2}$ with metric $G = \mathrm{diag}(1,\dots,1,\allowbreak\rho_1^2,\dots,\rho_N^2)$, retaining the Weingarten normal-curvature correction $(\partial E_s/\partial \mathbf{r}_i)\cdot\allowbreak \partial^2_{\mu\nu}\mathbf{r}_i$; analytical derivatives match central finite differences to relative error below $10^{-8}$. Stiff-subspace-projected phason valley scans followed by damped Riemannian Newton polishing yield a median gradient norm $\max_i\|\nabla_g E_i\|_2 = 3.03 \times 10^{-14}$ and a median normalized gradient $\max_i\|\nabla_g E_i\|_2 /\allowbreak (1 + |E_s|/N) = 2.52 \times 10^{-15}$. After projecting out the single axial $SO(2)$ rotational zero mode ($|\lambda_1| \le 6.08 \times 10^{-10}$), all 2,388 records satisfy $\lambda_2^+ \ge 5.92 \times 10^{-15} > 0$ with zero negative eigenvalues. Selected configurations were independently evaluated at 50 working digits in \texttt{mpmath}, matching float64 energies to 15--16 significant digits (Table~\ref{tab:benchmarks}).
+
+To assign coordination numbers $z_i$ without boundary artifacts or floating-point drift across periodic images, we map $(\theta_i, \varphi_i)$ via Eq.~\eqref{eq:conformal_u} to reduced conformal coordinates $(\tilde{u}/L_u, \varphi/L_v) \in [-1/2, 1/2)^2$ and place configurations in a canonical orientation modulo $O(2) \times \mathbb{Z}_2$ torus isometries and $S_N$ particle permutations. A deterministic $10^{-9}$ tie-breaking shift for degenerate cocircular rings is quantized onto the dyadic grid $2^{-38}\mathbb{Z}^2$, preserving exact translational invariance across $(\mu, \nu)$ periodic tiles. Computing the periodic Delaunay quotient with exact Shewchuk predicates gives $F = 2N$ faces and $\sum_{i=1}^N (6 - z_i) = 0$ identically across all 2,388/2,388 configurations.
+
+For comparison with the $N \to \infty$ continuum limit in $0 \le s < 2$, we minimize the axisymmetric quadratic functional $\iint K_s(\theta,\theta')\,d\nu(\theta)\,d\nu(\theta')$ over Borel probability measures $\nu$ on $[-\pi, \pi]$ ($d\nu \ge 0$, $\int_{-\pi}^{\pi} d\nu(\theta) = 1$) with the azimuthally averaged ring-ring kernel
+\begin{equation}
+  K_s(\theta, \theta') = \frac{1}{2\pi}\int_0^{2\pi} V_s\bigl(\|\mathbf{r}(\theta, 0) - \mathbf{r}(\theta', \varphi)\|\bigr)\,d\varphi,
+  \label{eq:ring_kernel}
+\end{equation}
+discretized over $2M = 960$ periodic bands ($M = 480$ folded bands on $[0, \pi]$). We combine Kress logarithmic spectral quadrature at $s = 1$ with hypergeometric singular splittings and Duffy band-averaged Toeplitz weights for $s \in [0, 2)\setminus\{1\}$, refining support boundaries by active-set Karush--Kuhn--Tucker (KKT) iterations to a complementary-slackness gap below $1.44 \times 10^{-15}$.
+
+Because $E_s$ is non-convex at finite $N$, stochastic basin-hopping, lattice seeding, and parameter continuation yield putative global minima rather than rigorous mathematical certificates of global optimality; in particular, for $N \ge 210$ in the $s \ge 2$ scarred regime, competing $5\text{--}7$ defect isomers become nearly degenerate in energy, so lower-energy isomers at the largest surveyed sizes cannot be excluded with certainty. In addition, finite grid spacings ($\delta_\alpha = 0.10\text{--}0.15$ in Experiment~1 and $\delta_\alpha = 0.05$ in Experiment~2B) bracket structural transitions to half a grid step rather than locating continuous coexistence loci exactly. At large $s$, IEEE-754 double-precision pairwise summation also imposes a force floor proportional to $|E_s|/N$: at our steepest surveyed state ($s = 12,$ $N = 180,$ $\alpha = 1.15$, where $E_s = 1.11 \times 10^6$), the absolute residual gradient reaches $4.44 \times 10^{-9}$ ($7.18 \times 10^{-13}$ normalized, while the archive-wide normalized maximum is $1.05 \times 10^{-12}$ at $s = 12,$ $N = 180,$ $\alpha = 3.55$, and absolute gradients remain $\le 1.40 \times 10^{-10}$ across all $s \le 6$), so substantially larger $s$ or $N$ would require compensated or extended-precision arithmetic.
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig4_continuation_softmodes.pdf}
+  \caption{Aspect-ratio continuation across $\alpha \in [1.10, 4.30]$ at step $\delta_\alpha = 0.05$ (Experiment~2B). \textbf{(a)} Total defect charge $\sum_i |6 - z_i|$ at $s = 6.0$ for $N = 60, 96, 120$, showing stepwise dipole annihilation from $24 \to 16$ on moderate tori ($\alpha \lesssim 3.3$) followed by sharp jumps to $28\text{--}40$ at slender tubular commensurability transitions ($\alpha \gtrsim 3.2$). \textbf{(b)} Evolution of the discrete inner shadow $\psi_{\mathrm{gap}}(\alpha)$ at $N = 120$ for $s = 0.5, 1.0, 6.0$. \textbf{(c)--(d)} Lowest nontrivial Riemannian Hessian stiffness $\lambda_2^+$, exhibiting shear softenings and cusps at structural crossings.}
+  \label{fig:softmodes}
+\end{figure*}
+
+\section{Results and Discussion}\label{sec:results}
+
+\subsection{Critical Exponents $s_{c,1} = 1$ and $s_{c,2} = 2$}
+
+Figure~\ref{fig:regimes} illustrates how toroidal ground states reorganize across $0 \le s \le 12$. The distinct roles of $s_{c,1} = 1$ and $s_{c,2} = 2$ follow from the three-dimensional Laplacian of $V_s(r)$ for $r > 0$,
+\begin{equation}
+  \nabla^2_{\mathbb{R}^3} V_s(r) = \begin{cases}
+    s(s - 1)\, r^{-s-2}, & s > 0, \\
+    -r^{-2}, & s = 0,
+  \end{cases}
+  \label{eq:laplacian_sign}
+\end{equation}
+together with the local integrability of $r^{-s}$ on a two-dimensional surface. For $0 \le s < 1$, $\nabla^2_{\mathbb{R}^3} V_s < 0$ throughout $\mathbb{R}^3 \setminus \{0\}$, so positive charges generate a superharmonic ambient potential. On fat and moderate tori, points near the recessed inner equator ($\theta = \pm\pi$) sit inside a non-convex cavity where across-hole repulsion creates a potential barrier, evacuating an inner band $|\theta| > \pi - \psi_{\mathrm{gap}}^\infty(\alpha, s)$~\cite{HardinSaffStahl2007,BrauchartHardinSaff2007}. At $\alpha = 1.4$, for example, Figs.~\ref{fig:regimes}(a,d) show $\psi_{\mathrm{gap}}^\infty = 1.972\text{ rad}$ at $s = 0$ and $1.350\text{ rad}$ at $s = 0.5$; the folded equilibrium density $p(|\theta|)$ drops to zero via a finite jump at the $s = 0$ shadow edge~\cite{HardinSaffStahl2007}, whereas for $0 < s < 1$ it vanishes continuously.
+
+As proved by Brauchart, Hardin, and Saff~\cite{BrauchartHardinSaff2007}, however, the limits $s \to 0^+$ and $\alpha \to \infty$ do not commute. At $s = 0$, an inner shadow $\psi_{\mathrm{gap}}^\infty(\alpha, 0) \ge \pi/2$ persists for every $\alpha > 1$~\cite{HardinSaffStahl2007}. For any fixed $0 < s < 1$, by contrast, expanding $K_s(\theta, \theta')$ at large $\alpha$ shows that the across-hole poloidal bias enters at order $-\alpha^{-1-s}(\cos\theta + \cos\theta')$ (favoring $\theta = 0$), whereas local cross-sectional Riesz repulsion on the unit meridional circle enters through the negative singular kernel $-\alpha^{-1}|2\sin[(\theta - \theta')/2]|^{1-s}$ ($1 - s > 0$, up to positive $s$-dependent constants). Above a finite aspect ratio $\alpha_{\mathrm{sh}}(s) < \infty$, local meridional repulsion therefore overcomes across-hole shadowing and restores full support ($\psi_{\mathrm{gap}}^\infty = 0$). Our continuum solutions in Fig.~\ref{fig:phase2d}(a) resolve this closure quantitatively: at $s = 0.75$, $\psi_{\mathrm{gap}}^\infty$ decreases from $1.04\text{ rad}$ at $\alpha = 1.15$ to $0.25\text{ rad}$ at $\alpha = 2.85$ and vanishes identically for $\alpha \ge 3.00$, bending the shadow boundary $s_{\mathrm{sh}}(\alpha) < 1$ downward at large $\alpha$.
+
+Consequently, $s_{c,1} = \sup_{\alpha > 1} s_{\mathrm{sh}}(\alpha) = 1$ ($\nabla^2_{\mathbb{R}^3} r^{-1} = 0$) marks the harmonic threshold above which continuum shadowing cannot occur at any $\alpha > 1$. At $s = 1$ itself, classical potential theory~\cite{Kellogg1929} implies that a grounded conducting torus carries strictly positive surface charge density everywhere ($\psi_{\mathrm{gap}}^\infty(\alpha, 1) = 0$ for all $\alpha > 1$); on a fat torus at $\alpha = 1.15$, Faraday screening of the narrow throat suppresses the inner-to-outer density ratio $p(\pi)/p(0)$ to $1.85 \times 10^{-5}$ without creating a true continuum gap. Across $1 \le s < 2$, $\psi_{\mathrm{gap}}^\infty$ remains zero while the poloidal polarization
+\begin{equation}
+  \langle \cos\theta \rangle_N = \frac{1}{N}\sum_{i=1}^N \cos\theta_i
+  \label{eq:pol_order}
+\end{equation}
+(where the subscript $N$ is omitted when clear from context) stays strictly above its area-weighted mean $(2\alpha)^{-1}$ [Fig.~\ref{fig:regimes}(e) and Fig.~\ref{fig:phase2d}(b)].
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig5_finite_size_scaling.pdf}
+  \caption{Finite-size scaling ($N = 36 \to 340$, Experiment~3) at $\alpha = 1.4$ compared with $N \to \infty$ continuum limits (stars at $N^{-1/2} = 0$). \textbf{(a)} Convergence of $\langle \cos\theta \rangle_N$ plotted against $N^{-1/2} \propto a_{\mathrm{lat}}$: $|\langle \cos\theta \rangle_N - \langle \cos\theta \rangle_\infty|$ decays algebraically as $O(N^{-(1-s/2)})$ across $0 \le s < 2$ (linear in $N^{-1/2}$ at $s = 1.0$, steepening to $O(N^{-3/4})$ at $s = 0.5$ and $O(N^{-1})$ at $s = 0$) and as $O(N^{-1})$ at $s = 6.0$ [approaching $(2\alpha)^{-1} = 0.3571$], contrasted with slow $O(1/\ln N)$ relaxation at $s = 2.0$. \textbf{(b)} Scaling of $\psi_{\mathrm{gap}}(N)$: convergence to $\psi_{\mathrm{gap}}^\infty > 0$ for $s < 1$, lattice-spacing decay (gray dashed line) toward zero for $s = 6$, and a slowly shrinking screening depletion zone at $s = 1$ ($\psi_{\mathrm{gap}}^\infty = 0$).}
+  \label{fig:scaling}
+\end{figure*}
+
+A second transition takes place at the manifold dimension $s_{c,2} = \dim(\mathbb{T}^2) = 2$. Once $s \ge 2$, the local surface integral $\int r^{-s}\,dA$ diverges, so nearest-neighbor repulsion dominates over cross-hole interactions. By the Hardin--Saff Poppy-Seed Bagel theorem~\cite{HardinSaff2005AdvMath}, the asymptotic density for $s \ge 2$ becomes proportional to the area element $dA = (\alpha + \cos\theta)\,d\theta\,d\varphi$, fixing $\langle \cos\theta \rangle_\infty$ onto an $s$-independent plateau:
+\begin{equation}
+  \langle\cos\theta\rangle_\infty \equiv \lim_{N\to\infty}\langle\cos\theta\rangle_N = \frac{\int_{-\pi}^{\pi}\!\cos\theta(\alpha + \cos\theta)\,d\theta}{\int_{-\pi}^{\pi}\!(\alpha + \cos\theta)\,d\theta} = \frac{1}{2\alpha}.
+  \label{eq:area_plateau}
+\end{equation}
+As shown in Figs.~\ref{fig:regimes}(e) and \ref{fig:phase2d}(b), discrete $N = 120$ minima follow the continuum polarization curve across $0 \le s < 2$ and settle onto $(2\alpha)^{-1}$ throughout $s \ge 2$.
+
+\subsection{Shadowed Ribbons, Curvature Dipoles, and Tubular Transitions}
+
+Figures~\ref{fig:phase2d}(c,d) compare short-range curvature frustration with sub-harmonic ribbon ordering. In continuum elasticity of full-coverage curved crystals~\cite{Giomi2008PRE,Bowick2009AdvPhys}, screening variable Gaussian curvature $K(\theta)$ at Young's modulus $Y \propto N$ favors disclination unbinding below an onset aspect ratio $\alpha_c(N) \propto \sqrt{N}$. Consistent with this mechanism, fat and moderate tori ($\alpha \lesssim 3.1$) at $s = 6.0$ across $N \in \{60, 96, 120, 180, 340\}$ stabilize $8\text{--}12$ curvature-polarized disclination dipoles ($\sum_i |6 - z_i| = 16\text{--}24$; Table~\ref{tab:benchmarks}), pairing $z = 5$ vertices on the outer $K > 0$ flank with $z = 7$ and occasional $z \ge 8$~\cite{Paquay2016SoftMatter} vertices along the inner $K < 0$ throat. On more slender tori ($\alpha \gtrsim 3.2$) at $N \le 120$, by contrast, the minor circumference $2\pi r$ spans only $4\text{--}6$ lattice spacings ($6\text{--}8$ coaxial bands on tubular branches); commensurability mismatches between competing chiral and achiral tubular packings then drive abrupt upward jumps in $\sum_i |6 - z_i|$ to $28\text{--}40$ [Fig.~\ref{fig:softmodes}(a)].
+
+In the sub-harmonic range $0 \le s \le 0.25$ [Figs.~\ref{fig:phase2d}(c,d)], evacuating the $K < 0$ throat allows all $N$ particles to gather into coaxial outer ribbons near $\theta \approx 0$. Defect-free lattices ($\sum_i |6 - z_i| = 0$) then appear even at small aspect ratios, starting at $\alpha_c = 1.15$ for $N = 60, s = 0$ and $\alpha_c = 2.15$ for $N = 120, s = 0$. Unlike full-coverage elastic shells, these zero-defect states occupy bounded and reentrant intervals in $\alpha$ rather than semi-infinite domains [open symbols in Fig.~\ref{fig:phase2d}(d)]. Increasing $\alpha$ at fixed $N$ stretches the major circumference $2\pi\alpha$ and thins the outer ribbon through discrete ring-count reductions (such as $d = 4 \to 3 \to 2$ at $N = 60$). At $N = 120, s = 0$, zero-defect four-ring states ($d = 4$, four 30-particle rings) persist across $\alpha \in [2.15, 3.25]$ before thinning into frustrated three-ring states ($d = 3$, $\sum_i |6 - z_i| = 52\text{--}76$) on $\alpha \in [3.35, 3.85]$. At $N = 60, s = 0$, $N_{\mathrm{def}} = 0$ spans $\alpha \in [1.15, 1.35]$ on the $\delta_\alpha = 0.10$ grid (extending to $\alpha = 1.40$ in Table~\ref{tab:benchmarks}; $d = 4$), disappears across $\alpha \in [1.45, 3.35]$ ($d = 3$ on $[1.45, 3.25]$, buckling at $\alpha = 3.35$), and re-enters on $\alpha \in [3.45, 3.85]$ ($d = 2$).
+
+\subsection{Magic Numbers, Ring-Parity Selection, and Phason Modes}
+
+The integer-$N$ sweep over $20 \le N \le 125$ in Fig.~\ref{fig:magic} clarifies the microscopic origin of this reentrance. At $\alpha = 2.0$ and $s = 0$ [Fig.~\ref{fig:magic}(b)], exactly 19 cluster sizes reach $\sum_i |6 - z_i| = 0$, falling into two disjoint even-ring families,
+\begin{align*}
+  d = 2\text{ rings}: &\quad N \in \{20, 22, 24, \dots, 38\} = 2m, \\
+  d = 4\text{ rings}: &\quad N \in \{80, 84, 88, \dots, 112\} = 4m,
+\end{align*}
+separated by a defective interval $39 \le N \le 79$. At $N = 30$, for instance, the cluster forms $d = 2$ symmetric coaxial rings at $\theta = \pm 0.50\text{ rad}$ of $m = 15$ particles each; alternating $A\text{--}B$ azimuthal stagger $\delta_\varphi = \pi/m$ closes smoothly across the periodic shadow seam $\theta = \pm\pi$. Across $40 \le N \le 79$ (such as $N = 54$), transverse repulsion splits the ribbon into $d = 3$ rings ($\theta \in \{-0.68, 0, +0.68\}\text{ rad}$). Because an odd number of staggered rings ($A\text{--}B\text{--}A$) places an $A$ ring directly opposite itself across $\theta = \pm\pi$, seam disclinations become unavoidable. Once $N \ge 80$ (for example, $N = 96$), splitting into $d = 4$ rings ($\theta \in \{\pm 0.24, \pm 0.78\}\text{ rad}$) restores $A\text{--}B\text{--}A\text{--}B$ seam compatibility at every multiple $N = 4m$, providing the $N$-driven counterpart to the $\alpha$-driven reentrance in Fig.~\ref{fig:phase2d}(d).
+
+In commensurate zero-defect ring crystals ($N = d m$, $0 \le s \le 0.25$), adjacent rings share equal populations $m_1 = m_2 = m$ with hexagonal aspect ratio $m\,\delta_{\tilde{u}} = O(1)$, keeping $\lambda_2^+ \in [4.42 \times 10^{-4},\; 5.25 \times 10^{-1}]$ across all 56 defect-free states in $0 \le s \le 0.25$ (and all 61 archive-wide, including $N = 20\text{--}26$ at $\alpha = 2.0, s \in \{0.5, 1.0\}$; Table~\ref{tab:benchmarks}). Outside commensurate windows, however, the radius gradient $\rho(\theta) = \alpha + \cos\theta$ favors unequal ring populations $m_1 \neq m_2$. Because rigid relative rotation of an $m_1$-ring against an $m_2$-ring separated by conformal distance $\delta_{\tilde{u}}$ couples only at the lowest common harmonic $L = \mathrm{lcm}(m_1, m_2)$ as $\propto e^{-L\,\delta_{\tilde{u}}}$, Peierls--Nabarro locking decays exponentially with $L$, driving $\lambda_2^+$ down to $10^{-15}\text{--}10^{-8}$ while $\lambda_3^+$ stays in $3.89 \times 10^{-3}\text{--}1.35 \times 10^{-1}$ (for example, ring counts $[41, 47, 47, 47, 47, 41]$ with $L = \text{1,927}$ give $\lambda_2^+ = 2.11 \times 10^{-13}$ versus $\lambda_3^+ = 6.59 \times 10^{-2}$ at $N = 270, \alpha = 2.2, s = 0$, and $[28, 33, 33, 28]$ with $L = 924$ gives $\lambda_2^+ = 6.35 \times 10^{-15}$ at $N = 122, \alpha = 2.0, s = 0$).
+
+In the short-range regime $s = 6.0$ [Figs.~\ref{fig:magic}(a,c)], by contrast, $\sum_i |6 - z_i|$ remains near $20\text{--}24$ across most sizes, and prominent stability peaks ($\tilde\Delta_2 E(N) > 44$) occur at commensurate scar-symmetric clusters: $N = 40, 60, 72, 103, 106, 111, 124$ at $\alpha = 2.0$ [Fig.~\ref{fig:magic}(a)], and $N = 62, 98, 118, 123$ at $\alpha = 1.35$. Fine continuation in $\alpha$ at step $\delta_\alpha = 0.05$ (Fig.~\ref{fig:softmodes}) tracks the evolution of these short-range states with aspect ratio. On moderate tori at $s = 6.0$ [Figs.~\ref{fig:softmodes}(a,c)], dipole pairs annihilate stepwise ($24 \to 20 \to 16$ at $N = 96$ and $120$), whereas slender tori undergo tubular ring-stacking transitions: $N = 60$ switches onto an achiral six-ring $D_{10}$ branch with $\sum_i |6 - z_i| = 40$ ($N_5 = N_6 = N_7 = 20$) over $\alpha \in [3.20, 4.30]$, while $N = 96$ ($\alpha \in [3.40, 3.55]$) and $N = 120$ ($\alpha \in [4.05, 4.25]$) jump to $32$ and $28\text{--}40$, the latter two accompanied by pronounced dips in $\lambda_2^+/N$ down to $10^{-10}\text{--}10^{-5}$ [Fig.~\ref{fig:softmodes}(c)].
+
+Finite-size convergence up to $N = 340$ is examined in Fig.~\ref{fig:scaling} and Table~\ref{tab:benchmarks} using $N^{-1/2} \propto a_{\mathrm{lat}}$ as a common horizontal scale. For $0 \le s < 2$, balancing the $O(N^2)$ continuum energy against the $O(N^{1+s/2})$ local crystalline correlation energy (with the $-\frac{1}{4}N\ln N$ self-spacing term at $s = 0$ independent of the one-body density) yields $|\langle \cos\theta \rangle_N - \langle \cos\theta \rangle_\infty| = O(N^{-(1-s/2)})$: the shift scales linearly with $N^{-1/2}$ at the Coulomb exponent $s = 1$ ($N^{1/2}\delta_{\cos} \approx 0.51$ at $\alpha = 1.4$, where $\delta_{\cos} \equiv \langle \cos\theta \rangle_N - \langle \cos\theta \rangle_\infty$) and steepens to $O(N^{-3/4})$ at $s = 0.5$ and pure $O(N^{-1})$ at $s = 0$, accounting for the upward curvature against $N^{-1/2}$ in Fig.~\ref{fig:scaling}(a) ($0.8255$ versus $0.8222$ at $N = 340$). In the short-range regime $s > 2$ ($s = 6$), smooth metric curvature corrections enter at relative order $O(a_{\mathrm{lat}}^2) = O(N^{-1})$ ($0.3590$ versus $(2\alpha)^{-1} = 0.3571$ at $N = 340$), modulated by discrete $5\text{--}7$ defect positions, whereas at the marginal exponent $s = 2$, where the leading pair energy scales as $N^2 \ln N$~\cite{HardinSaff2005AdvMath}, relaxation slows to $O(1/\ln N)$. At $s = 1$ [Fig.~\ref{fig:scaling}(b)], although $\psi_{\mathrm{gap}}^\infty(\alpha, 1) = 0$ in the continuum limit, strong Faraday screening of the inner throat leaves a wide finite-$N$ depletion zone ($\psi_{\mathrm{gap}} = 1.12\text{ rad}$ even at $N = 340, \alpha = 1.4$), an effect directly relevant to mesoscopic charged droplet or ion assemblies.
+
+\section{Conclusion}\label{sec:conclusion}
+
+We have mapped 2,388 Hessian- and Delaunay-verified minimal-energy configurations of the generalized Riesz--Thomson problem on embedded tori $\mathbb{T}^2(\alpha) \subset \mathbb{R}^3$ across $20 \le N \le 340$, $1.10 \le \alpha \le 4.30$, and $0 \le s \le 12$. The resulting $(\alpha, s, N)$ phase diagram connects potential-theoretic equilibrium support theorems directly to discrete crystalline defect mechanics. Below the Newtonian conductor threshold $s_{c,1} = 1$, superharmonic across-hole repulsion opens a macroscopic inner shadow that persists for all $\alpha > 1$ at $s = 0$ and closes along a finite aspect-ratio locus $\alpha_{\mathrm{sh}}(s)$ for $0 < s < 1$; evacuating the negative-curvature throat permits outer coaxial ribbons with bounded, reentrant zero-defect windows at commensurate even ring counts ($d = 2, 4$) and exponentially soft inter-ring phasons in incommensurate multi-ring states. Above $s_{c,1} = 1$, continuum shadowing disappears while poloidal polarization decays continuously until the manifold-dimension threshold $s_{c,2} = 2$, beyond which the one-body density locks onto the area-uniform plateau $\langle \cos\theta \rangle_\infty = (2\alpha)^{-1}$ and curvature-polarized $5\text{--}7$ disclination dipoles give way at large $\alpha$ to tubular commensurability transitions.
+
+Several questions merit further analytical and numerical study, including the asymptotic scaling law governing the finite-$N$ Coulomb throat-depletion angle $\psi_{\mathrm{gap}}(N) \to 0$ at $s = 1$, rigorous computer-assisted optimality bounds for small-$N$ zero-defect ring crystals, and the anharmonic dynamics of coupled inter-ring phasons at finite temperature.
+
+\subsection*{Code and Data Availability}
+
+The CUDA basin-hopping code (\texttt{torus\_\allowbreak riesz\_\allowbreak opt.cu}), the continuum solver (\texttt{continuum\_\allowbreak solver.py}) and density/screening archive (\texttt{continuum\_\allowbreak predictions.\allowbreak json}), the Hessian and Delaunay verification scripts (\texttt{certify\_\allowbreak strict.py}, \texttt{verify\_\allowbreak and\_\allowbreak analyze.py}), and the complete 2,388-state coordinate and leading-eigenvalue $(\lambda_1, \lambda_2^+, \lambda_3^+, \lambda_{\max})$ archives (\texttt{scalars\_\allowbreak exp*.\allowbreak json}, \texttt{.xyz}, and IEEE-754 \texttt{.npz}) are available at \url{https://github.com/OmniComp-Lab/torus-riesz-thomson}.
+
+\subsection*{Acknowledgments}
+
+The author acknowledges the use of Google Gemini 4 (Antigravity, Carbon) for assistance with CUDA/Python code optimization and manuscript preparation. All mathematical formulations, source code, citations, and computational results were independently verified by the author, who assumes full responsibility for the contents of this work.
+
+{\raggedright
+\bibliographystyle{unsrt}
+\bibliography{references}
+}
+
+\end{document}

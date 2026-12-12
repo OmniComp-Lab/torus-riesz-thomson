@@ -1,0 +1,12 @@
+{
+  "total_certified_configs": 2388,
+  "unique_state_triples": 2196,
+  "strict_local_min_count": 2388,
+  "euler_zero_charge_count": 2388,
+  "median_riem_grad": 3.0300844827889174e-14,
+  "worst_riem_grad": 4.4401602132793435e-09,
+  "median_rel_riem_grad": 2.5242958900342732e-15,
+  "worst_rel_riem_grad": 1.0467448585558088e-12,
+  "max_abs_zero_mode": 6.080976877948621e-10,
+  "min_lambda2_plus": 5.920310601448996e-15
+}

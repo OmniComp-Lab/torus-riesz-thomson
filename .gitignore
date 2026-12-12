@@ -1,0 +1,16 @@
+.spot_gpu_state.json
+.mplconfig/
+__pycache__/
+*.pyc
+*.o
+build/
+.DS_Store
+reviews/
+课题方案.md
+*.log
+*.aux
+*.bbl
+*.blg
+*.out
+*.tar.gz
+*.zip
